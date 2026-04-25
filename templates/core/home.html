@@ -1,0 +1,207 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - {% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Statistics Cards -->
+    <div class="col-md-3 mb-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-route text-primary"></i>
+                    {{ total_routes }}
+                </h5>
+                <p class="card-text">Total Routes</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-map-marker-alt text-success"></i>
+                    {{ total_stops }}
+                </h5>
+                <p class="card-text">Total Stops</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-bus text-warning"></i>
+                    {{ active_vehicles }}
+                </h5>
+                <p class="card-text">Active Vehicles</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-exclamation-triangle text-danger"></i>
+                    {{ recent_alerts }}
+                </h5>
+                <p class="card-text">Active Alerts</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Quick Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <a href="{% url 'core:dashboard' %}" class="btn btn-primary btn-lg w-100 mb-2">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="{% url 'core:map' %}" class="btn btn-success btn-lg w-100 mb-2">
+                            <i class="fas fa-map"></i> Live Map
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="{% url 'core:routes' %}" class="btn btn-info btn-lg w-100 mb-2">
+                            <i class="fas fa-route"></i> Routes
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="{% url 'core:alerts' %}" class="btn btn-warning btn-lg w-100 mb-2">
+                            <i class="fas fa-exclamation-triangle"></i> Alerts
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="row mt-4">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-clock"></i>
+                    Recent Activity
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <!-- Recent vehicle positions would go here -->
+                    <div class="list-group-item">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">System Status</h6>
+                            <small class="text-muted">Just now</small>
+                        </div>
+                        <p class="mb-1">All systems operational</p>
+                        <small class="text-muted">Last check: {{ now|date:"H:i" }}</small>
+                    </div>
+                    
+                    <div class="list-group-item">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Data Update</h6>
+                            <small class="text-muted">5 minutes ago</small>
+                        </div>
+                        <p class="mb-1">GTFS-Flex data updated successfully</p>
+                        <small class="text-muted">Routes: {{ total_routes }}, Stops: {{ total_stops }}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-info-circle"></i>
+                    System Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>API Version</span>
+                        <span class="badge bg-primary rounded-pill">v1.0.0</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>GTFS-Flex</span>
+                        <span class="badge bg-success rounded-pill">Active</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>Real-time Updates</span>
+                        <span class="badge bg-info rounded-pill">5 min</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>Database</span>
+                        <span class="badge bg-success rounded-pill">Connected</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Call to Action -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card bg-light">
+            <div class="card-body text-center">
+                <h5 class="card-title">
+                    <i class="fas fa-users"></i>
+                    Help Improve Public Transport in Jordan
+                </h5>
+                <p class="card-text">
+                    Contribute crowd-sourced reports to help us provide better real-time information
+                    about public transport in Jordan. Your observations make a difference!
+                </p>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'core:crowd_reports' %}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-plus-circle"></i> Submit Report
+                    </a>
+                {% else %}
+                    <a href="{% url 'core:register' %}" class="btn btn-primary btn-lg me-2">
+                        <i class="fas fa-user-plus"></i> Sign Up
+                    </a>
+                    <a href="{% url 'core:login' %}" class="btn btn-outline-primary btn-lg">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Auto-refresh dashboard data every 30 seconds
+setInterval(function() {
+    // Fetch updated statistics
+    fetch('/api/v1/health/')
+        .then(response => response.json())
+        .then(data => {
+            console.log('System status:', data);
+        })
+        .catch(error => console.error('Error fetching status:', error));
+}, 30000);
+</script>
+{% endblock %}
